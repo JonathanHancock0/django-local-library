@@ -1,0 +1,15 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Author: {{ author.first_name }} {{ author.last_name }}</h1>
+
+  <p>{{ author.date_of_birth }} - {{ author.date_of_death }}</p>
+
+  <div class="ms-4 mt-4">
+    <h3> Books </h3>
+    {% for work in author.book_set.all %}
+        <p> <strong> <a href="{{ work.get_absolute_url }}">{{ work.title }} </a> </p> </strong>
+        <p>  {{ work.summary }}</p>
+    {% endfor %}
+  </div>
+{% endblock %}
