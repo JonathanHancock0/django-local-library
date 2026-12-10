@@ -230,4 +230,5 @@ __marimo__/
 # Database
 *.sqlite3
 LocalLibrary/manage.py
+LocalLibrary/catalogue/migrations/
 .idea
