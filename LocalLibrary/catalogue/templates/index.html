@@ -1,6 +1,5 @@
 {% extends "base_generic.html" %}
 
-
 {% block title %}
     <title> the library... </title>
 {% endblock %}
@@ -19,6 +18,11 @@
     <li><strong>Copies:</strong> {{ num_instances }}</li>
     <li><strong>Copies available:</strong> {{ num_instances_available }}</li>
     <li><strong>Authors:</strong> {{ num_authors }}</li>
-      <li><strong>Dune:</strong> {{ num_dune }}</li>
+    <li><strong>Dune:</strong> {{ num_dune }}</li>
   </ul>
+
+    <!-- Evil string of doom and despair -->
+    <p>This is your {{ num_visits }}{% if num_visits > 10 and num_visits < 20 %}th{% else %}{% if mod_visits == 1 %}st{% elif mod_visits == 2 %}nd{% elif mod_visits == 3 %}rd{% else %}th{% endif %}{% endif %} visit to the page!</p>
+    <!-- Better method is to import django.contrib.humanize, then do {/{ num_visits|ordinal }} -->
+
 {% endblock %}

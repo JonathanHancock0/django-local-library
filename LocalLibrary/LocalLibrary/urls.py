@@ -31,3 +31,6 @@ urlpatterns += [path('', RedirectView.as_view(url='/catalogue/', permanent=True)
 
 #Lets static files be served during DEVELOPMENT
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+#Interface for adding new account
+urlpatterns += [path('accounts/', include('django.contrib.auth.urls')),]

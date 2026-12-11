@@ -1,3 +1,5 @@
+from datetime import date
+from django.conf import settings
 from django.db import models
 from django.db.models import UniqueConstraint
 from django.db.models.functions import Lower
@@ -116,8 +118,17 @@ class BookInstance(models.Model):
         help_text='Book availability',
     )
 
+    #Could just import User class from django.contrib.auth.models if we don't want to customise
+    borrower = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+
     class Meta:
         ordering = ['due_back']
+        permissions = (("can_mark_returned", "Set book as returned"),)
 
     def __str__(self):
         return f"{self.book.title}-{self.id}"
+
+    @property
+    def is_overdue(self):
+        """Checks the due date to see if the book is overdue"""
+        return bool(self.due_back and date.today() > self.due_back)
