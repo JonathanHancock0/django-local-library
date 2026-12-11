@@ -63,13 +63,13 @@ class Book(models.Model):
     Child of language
     """
 
-    title = models.CharField(max_length=200, help_text='Title of the book')
+    title = models.CharField(max_length=200)
     #When book is deleted, delete author IF they have no other books
     #If no author is provided store as NULL
     author = models.ForeignKey(Author, on_delete=models.RESTRICT, null=True)
     summary = models.TextField(max_length=1000, help_text="Summary of the book")
     #Name needs to be spelled explicitly, as conversion from variable_name to Variable Name would give ISBN
-    isbn = models.CharField('ISBN', max_length=17, help_text='ISBN of the book', unique=True)
+    isbn = models.CharField('ISBN', max_length=17, unique=True)
     genre = models.ManyToManyField(Genre, help_text="Select genres for the book")
     language = models.ForeignKey(Language, on_delete=models.RESTRICT, null=True)
 

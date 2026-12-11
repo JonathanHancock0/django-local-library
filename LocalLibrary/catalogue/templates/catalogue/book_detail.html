@@ -1,5 +1,22 @@
 {% extends "base_generic.html" %}
 
+{% block sidebar %}
+  {{ block.super }}
+
+  {% if perms.catalogue.change_book or perms.catalogue.delete_book %}
+  <hr>
+  <ul class="sidebar-nav">
+    {% if perms.catalogue.change_book %}
+      <li><a href="{% url 'book-update' book.id %}">Update book</a></li>
+    {% endif %}
+    {% if not book.book_set.all and perms.catalogue.delete_book %}
+      <li><a href="{% url 'book-delete' book.id %}">Delete book</a></li>
+    {% endif %}
+    </ul>
+  {% endif %}
+
+{% endblock %}
+
 {% block content %}
   <h1>Title: {{ book.title }}</h1>
 

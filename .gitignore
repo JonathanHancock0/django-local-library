@@ -231,4 +231,5 @@ __marimo__/
 *.sqlite3
 LocalLibrary/manage.py
 LocalLibrary/catalogue/migrations/
+LocalLibrary/admin
 .idea
